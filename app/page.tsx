@@ -55,7 +55,7 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <main className="min-h-screen bg-canvas">
       {/* Nav */}
       <nav className="fixed top-0 w-full z-50 glass border-b border-hairline">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
@@ -231,6 +231,6 @@ export default function LandingPage() {
           </p>
         </div>
       </footer>
-    </div>
+    </main>
   );
 }

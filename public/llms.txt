@@ -1,0 +1,10 @@
+# MeetingHub - ระบบจองห้องประชุม
+
+MeetingHub คือแอปพลิเคชันระบบจัดการและจองห้องประชุมที่พัฒนาด้วย Next.js 15, Tailwind CSS และ Supabase
+- URL หลักคือ https://meeting-room-v2.vercel.app
+- มีระบบผู้ใช้งานแบบ 3 ระดับ: Admin, Manager, User
+- การจองห้องสามารถเช็คเวลาทับซ้อนอัตโนมัติ (Conflict checking)
+- โครงสร้างแอปพลิเคชันใช้ Next.js App Router (app directory)
+- การออกแบบยึดหลัก Clean UI ธีม Dark Mode เป็นหลัก
+
+> ข้อมูลเพิ่มเติมสามารถดูได้ในเอกสารภายในระบบ
