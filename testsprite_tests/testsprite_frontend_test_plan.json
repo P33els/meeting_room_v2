@@ -1,0 +1,1418 @@
+[
+  {
+    "id": "TC001",
+    "title": "Create a booking with consecutive time slots",
+    "description": "An employee can create a booking with valid date and consecutive 30-minute slots and see it submitted successfully.",
+    "category": "Create Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view rooms"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the booking date field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid start time"
+      },
+      {
+        "type": "action",
+        "description": "Select the next consecutive 30-minute end time"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a meeting title"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a booking confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking appears in history"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Sign in and reach the dashboard",
+    "description": "An employee can sign in and land on the dashboard to start using the app.",
+    "category": "Authentication and session access",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Browse rooms and open room details",
+    "description": "An employee can browse the room list and open a room details page to start booking.",
+    "category": "Room browsing to room details",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view rooms"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the room details page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking controls are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Create a recurring booking",
+    "description": "An employee can create a booking with an optional recurrence setting and see it submitted successfully.",
+    "category": "Create Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view rooms"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the booking date field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid start time"
+      },
+      {
+        "type": "action",
+        "description": "Select the next consecutive 30-minute end time"
+      },
+      {
+        "type": "action",
+        "description": "Enable recurrence for the booking"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a meeting title"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a booking confirmation is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Manager reviews and updates booking approvals",
+    "description": "This verifies that a manager can approve one booking and reject another with a reason from the approvals queue.",
+    "category": "Manager Approvals",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the approvals navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Approve a pending booking"
+      },
+      {
+        "type": "action",
+        "description": "Reject another pending booking"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a rejection reason"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the rejection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking statuses update in the approvals queue"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify notification updates are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Approve a pending booking",
+    "description": "A manager can review a pending booking and approve it from the approval queue.",
+    "category": "Approve Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the approval queue"
+      },
+      {
+        "type": "action",
+        "description": "Approve a pending booking request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking status is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking is removed from the pending queue"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Reject a pending booking with a reason",
+    "description": "A manager can reject a pending booking, provide a rejection reason, and see the request updated accordingly.",
+    "category": "Approve Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the approval queue"
+      },
+      {
+        "type": "action",
+        "description": "Reject a pending booking request"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a rejection reason"
+      },
+      {
+        "type": "action",
+        "description": "Submit the rejection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking status is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the rejection reason is recorded"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Reject invalid login credentials",
+    "description": "This verifies that invalid credentials are blocked and an authentication error is shown.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with invalid-user@example.com"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with invalid-password"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an authentication error message is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "View booking history after creating a booking",
+    "description": "An employee can open booking history and see a newly created booking listed there.",
+    "category": "Booking history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view rooms"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the booking date field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid start time"
+      },
+      {
+        "type": "action",
+        "description": "Select the next consecutive 30-minute end time"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a meeting title"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking form"
+      },
+      {
+        "type": "action",
+        "description": "Open booking history"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the booking appears in history"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Review booking history after creating a booking",
+    "description": "This verifies that a newly created booking is visible in the user's booking history.",
+    "category": "Booking History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the rooms navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the meeting title field with Team planning"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the meeting description field with Weekly coordination"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid date from the calendar"
+      },
+      {
+        "type": "action",
+        "description": "Select consecutive 30-minute time slots"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking request"
+      },
+      {
+        "type": "action",
+        "description": "Click the booking history navigation link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new booking appears in booking history"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "View personal booking history",
+    "description": "A signed-in user can open booking history and review their existing bookings with dates, times, and statuses.",
+    "category": "Booking History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials for the booking history user"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /bookings"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking history entries are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking dates, times, and statuses are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "View bookings in the weekly calendar",
+    "description": "An employee can open the weekly calendar and see booked time blocks after creating a booking.",
+    "category": "Weekly calendar availability view",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to view rooms"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Fill a valid date into the booking date field"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid start time"
+      },
+      {
+        "type": "action",
+        "description": "Select the next consecutive 30-minute end time"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a meeting title"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking form"
+      },
+      {
+        "type": "action",
+        "description": "Open the calendar view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booked time blocks are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify room availability information is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "View weekly calendar availability for a room filter",
+    "description": "This verifies that an authenticated user can open the weekly calendar and filter availability by room.",
+    "category": "Calendar",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the calendar navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Select a room filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the weekly availability calendar is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify filtered room availability is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "View weekly calendar availability",
+    "description": "A signed-in user can open the weekly calendar and review bookings across the week.",
+    "category": "Weekly Calendar",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials for the calendar user"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /calendar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the weekly calendar view is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking blocks are visible in the schedule"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "Review approval, rejection, and cancellation notifications",
+    "description": "A signed-in user can see different booking status updates in notifications.",
+    "category": "Notifications",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials for the notifications user"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /notifications"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify approval, rejection, and cancellation updates are visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "View notifications for booking updates",
+    "description": "This verifies that an employee can open notifications and see booking-related status updates.",
+    "category": "Notifications",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the notifications navigation link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking update notifications are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state is shown when there are no notifications"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "See booking updates in notifications",
+    "description": "An employee can open notifications and see booking approval, rejection, or cancellation updates reflected there.",
+    "category": "Notifications",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open notifications"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify notification entries are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify booking status updates are represented"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Show an error for non-consecutive time slots",
+    "description": "This verifies that a booking with non-consecutive time slots is rejected with a validation error.",
+    "category": "Create Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the rooms navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Open a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the meeting title field with Team planning"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the meeting description field with Weekly coordination"
+      },
+      {
+        "type": "action",
+        "description": "Select a valid date from the calendar"
+      },
+      {
+        "type": "action",
+        "description": "Select non-consecutive 30-minute time slots"
+      },
+      {
+        "type": "action",
+        "description": "Submit the booking request"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a validation error for consecutive time slots is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC019",
+    "title": "Filter the calendar by room",
+    "description": "A signed-in user can filter the weekly calendar to a specific room and see that room's schedule update.",
+    "category": "Weekly Calendar",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials for the calendar user"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /calendar"
+      },
+      {
+        "type": "action",
+        "description": "Select a specific room from the room filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the weekly schedule updates for the selected room"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify room-specific booking blocks are visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Create a meeting room",
+    "description": "An admin can create a room with required details and see it added to the room list.",
+    "category": "Manage Rooms",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open room management"
+      },
+      {
+        "type": "action",
+        "description": "Start creating a new room"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the room name field with a unique room name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the capacity field with a valid number"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the location field with a location"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the floor field with a floor value"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the amenities field with amenities"
+      },
+      {
+        "type": "action",
+        "description": "Set the room as active"
+      },
+      {
+        "type": "action",
+        "description": "Submit the room form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the new room appears in the room list"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "Delete a meeting room after confirming the action",
+    "description": "This verifies that an admin can delete a room and see it removed from the room list after confirmation.",
+    "category": "Room Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the room management navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Open a room for deletion"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the delete action"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the room is removed from the room list"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "Edit a meeting room",
+    "description": "An admin can open an existing room, update its details, and see the changes reflected in the list.",
+    "category": "Manage Rooms",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open room management"
+      },
+      {
+        "type": "action",
+        "description": "Open a room for editing"
+      },
+      {
+        "type": "action",
+        "description": "Update the room details"
+      },
+      {
+        "type": "action",
+        "description": "Submit the room changes"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated room information is displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC023",
+    "title": "Delete a meeting room",
+    "description": "An admin can delete a room after confirming the deletion and see it removed from the list.",
+    "category": "Manage Rooms",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open room management"
+      },
+      {
+        "type": "action",
+        "description": "Delete a room from the list"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the deletion"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the room is removed from the list"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC024",
+    "title": "Require a rejection reason for declined bookings",
+    "description": "This verifies that a manager cannot reject a booking without providing a reason.",
+    "category": "Manager Approvals",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the approvals navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Reject a pending booking"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the rejection"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a rejection reason validation error is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC025",
+    "title": "Promote a user to a higher role",
+    "description": "This verifies that an admin can update a user's role and see the new role reflected in the user list.",
+    "category": "User Role Management",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the user management navigation link"
+      },
+      {
+        "type": "action",
+        "description": "Open a user role selector"
+      },
+      {
+        "type": "action",
+        "description": "Select manager or admin as the new role"
+      },
+      {
+        "type": "action",
+        "description": "Save the role change"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the updated user role is displayed in the list"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC026",
+    "title": "Prevent access to admin approvals for a non-privileged user",
+    "description": "This verifies that an employee cannot access the manager approvals page without the required privileges.",
+    "category": "Access Control",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Solve the captcha challenge"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the approvals navigation link"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an unauthorized access message is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC027",
+    "title": "Block unauthorized access to admin rooms",
+    "description": "A non-admin user cannot access the admin room management area and is kept out of privileged content.",
+    "category": "Unauthorized access to admin routes",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open room management"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify admin room management is not displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an access restriction message is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC028",
+    "title": "See an empty calendar for a room with no bookings",
+    "description": "A signed-in user can filter the calendar to a room with no bookings and see an empty schedule state.",
+    "category": "Weekly Calendar",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials for the calendar user"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /calendar"
+      },
+      {
+        "type": "action",
+        "description": "Select a room with no bookings from the room filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty schedule state is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no booking blocks are displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC029",
+    "title": "See an empty booking history state",
+    "description": "A signed-in user with no bookings can open booking history and see an empty state instead of a list.",
+    "category": "Booking History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials for the booking history user with no bookings"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Navigate to /bookings"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no booking entries are displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC030",
+    "title": "Show validation for invalid login",
+    "description": "A user sees a validation response when entering invalid credentials on the sign-in form.",
+    "category": "Authentication and session access",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with an invalid email"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with an invalid password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a login validation error is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC031",
+    "title": "Require a rejection reason before submitting",
+    "description": "A manager cannot submit a rejection until a reason is provided.",
+    "category": "Approve Booking",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open the approval queue"
+      },
+      {
+        "type": "action",
+        "description": "Reject a pending booking request"
+      },
+      {
+        "type": "action",
+        "description": "Submit the rejection without entering a reason"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a rejection reason validation error is visible"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC032",
+    "title": "See empty states when no items are available",
+    "description": "A user can view empty or no-results states in booking-related lists when there is nothing to show.",
+    "category": "Booking history",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the sign-in form"
+      },
+      {
+        "type": "action",
+        "description": "Open booking history"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is visible"
+      }
+    ],
+    "priority": "Low"
+  }
+]

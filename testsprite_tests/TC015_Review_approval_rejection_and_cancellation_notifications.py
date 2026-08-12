@@ -1,0 +1,80 @@
+import asyncio
+import re
+from playwright import async_api
+from playwright.async_api import expect
+
+async def run_test():
+    pw = None
+    browser = None
+    context = None
+
+    try:
+        # Start a Playwright session in asynchronous mode
+        pw = await async_api.async_playwright().start()
+
+        # Launch a Chromium browser in headless mode with custom arguments
+        browser = await pw.chromium.launch(
+            headless=True,
+            args=[
+                "--window-size=1280,720",
+                "--disable-dev-shm-usage",
+                "--ipc=host",
+                "--single-process"
+            ],
+        )
+
+        # Create a new browser context (like an incognito window)
+        context = await browser.new_context()
+        # Wider default timeout to match the agent's DOM-stability budget;
+        # auto-waiting Playwright APIs (expect, locator.wait_for) inherit this.
+        context.set_default_timeout(15000)
+
+        # Open a new page in the browser context
+        page = await context.new_page()
+
+        # Interact with the page elements to simulate user flow
+        # -> Fill the email field with 'example@gmail.com' and the password field with 'password123', then click the 'เข้าสู่ระบบ' (Login) button to sign in.
+        # your@email.com email field
+        elem = page.locator('[id="อีเมล"]')
+        await elem.wait_for(state="visible", timeout=10000)
+        await elem.fill("example@gmail.com")
+        
+        # -> Fill the email field with 'example@gmail.com' and the password field with 'password123', then click the 'เข้าสู่ระบบ' (Login) button to sign in.
+        # •••••••• password field
+        elem = page.locator('[id="รหัสผ่าน"]')
+        await elem.wait_for(state="visible", timeout=10000)
+        await elem.fill("password123")
+        
+        # -> Fill the email field with 'example@gmail.com' and the password field with 'password123', then click the 'เข้าสู่ระบบ' (Login) button to sign in.
+        # เข้าสู่ระบบ button
+        elem = page.get_by_role('button', name='เข้าสู่ระบบ', exact=True)
+        await elem.click(timeout=10000)
+        
+        # -> Open the Notifications page by navigating to /notifications and check the notifications list for approval, rejection, and cancellation updates.
+        await page.goto("http://localhost:3000/notifications")
+        try:
+            await page.wait_for_load_state("domcontentloaded", timeout=5000)
+        except Exception:
+            pass
+        
+        # --> Assertions to verify final state
+        
+        # --> Verify approval, rejection, and cancellation updates are visible
+        # Assert: Expected an approval notification ('อนุมัติ') to be visible in the notifications list.
+        await expect(page.locator("xpath=/html/body/div[2]/main/div/div[2]/div/svg").nth(0)).to_contain_text("\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34", timeout=15000), "Expected an approval notification ('\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34') to be visible in the notifications list."
+        # Assert: Expected a rejection notification ('ปฏิเสธ') to be visible in the notifications list.
+        await expect(page.locator("xpath=/html/body/div[2]/main/div/div[2]/div/svg").nth(0)).to_contain_text("\u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18", timeout=15000), "Expected a rejection notification ('\u0e1b\u0e0f\u0e34\u0e40\u0e2a\u0e18') to be visible in the notifications list."
+        # Assert: Expected a cancellation notification ('ยกเลิก') to be visible in the notifications list.
+        await expect(page.locator("xpath=/html/body/div[2]/main/div/div[2]/div/svg").nth(0)).to_contain_text("\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01", timeout=15000), "Expected a cancellation notification ('\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01') to be visible in the notifications list."
+        await asyncio.sleep(5)
+
+    finally:
+        if context:
+            await context.close()
+        if browser:
+            await browser.close()
+        if pw:
+            await pw.stop()
+
+asyncio.run(run_test())
+    
